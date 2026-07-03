@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F3EEE2;
+  color: #12140F;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: theme("colors.zest");
+  color: theme("colors.ink");
+}
+
+.dark-section {
+  color: theme("colors.sage");
+}
+
+.tilt-perspective {
+  perspective: 1000px;
+}
+
+/* ---------- custom cursor ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: theme("colors.zest");
+}
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(18, 20, 15, 0.35);
+  transition: width 0.25s, height 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.cursor-ring.hover {
+  width: 60px;
+  height: 60px;
+  background: rgba(215, 226, 106, 0.15);
+  border-color: theme("colors.zest");
+}
+html[data-theme="dark"] .cursor-ring {
+  border-color: rgba(174, 193, 172, 0.45);
+}
+html[data-theme="dark"] .cursor-ring.hover {
+  background: rgba(215, 226, 106, 0.18);
+  border-color: theme("colors.zest");
+}
+@media (max-width: 860px) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+  body {
+    cursor: auto;
+  }
+}
+body {
+  cursor: none;
+}
+@media (max-width: 860px) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* ---------- marquee ticker ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll linear infinite;
+}
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- orbit hero ---------- */
+.orbit-ring {
+  animation: orbit-spin 60s linear infinite;
+}
+.orbit-icon {
+  animation: orbit-counter-spin 60s linear infinite;
+}
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbit-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ---------- badge stamp rotation ---------- */
+.stamp-rotate {
+  animation: stamp-spin 18s linear infinite;
+}
+@keyframes stamp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(48px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}
